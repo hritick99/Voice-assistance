@@ -67,7 +67,7 @@ class OpenAIRealtimeChatbot:
         try:
             self.websocket = await websockets.connect(
                 uri,
-                additional_headers=headers,
+                extra_headers=headers,
                 ping_interval=30,  # Increased ping interval
                 ping_timeout=20,   # Increased ping timeout
                 close_timeout=15   # Increased close timeout
@@ -747,4 +747,5 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"❌ Unexpected error: {e}")
         import traceback
+
         traceback.print_exc()
